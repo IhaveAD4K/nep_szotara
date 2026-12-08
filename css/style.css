@@ -4,7 +4,17 @@ body {
   font-family: "Bowlby One", sans-serif;
   font-weight: 400;
   font-style: normal;
-  background-color: #ffdcdc;
+  background-color: #f1f4ff;
 
 }
 
+.navbar{
+  background-color: #747db2 !important;
+}
+img{
+  width: 50px;
+  height: 50px;
+}
+a:hover, .jelen{
+  color: #6495ed !important;
+}
