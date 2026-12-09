@@ -8,8 +8,9 @@ body {
   background-color: #f1f4ff;
 }
 
-.navbar, footer{
+.navbar, footer, header{
   background-color: #a3aace !important;
+  min-width: 200px;
 }
 img{
   width: 50px;
@@ -24,7 +25,7 @@ a:hover{
 
 }
 .kereso{
-  width: 500px !important;
+ 
   height: 50px !important;
   margin: auto !important;
   margin-top: 200px !important;
@@ -36,9 +37,11 @@ a:hover{
 .kereso input, i{
   border: none !important;
 }
-footer{
+footer, header{
   position: relative;
-  color: #174fb8;
+}
+footer{
+   color: #174fb8;
 }
 footer a{
   color: #fff;
