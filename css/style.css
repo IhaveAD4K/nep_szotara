@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css");
 
 body {
   font-family: "Bowlby One", sans-serif;
@@ -9,12 +10,31 @@ body {
 }
 
 .navbar{
-  background-color: #747db2 !important;
+  background-color: #a3aace !important;
 }
 img{
   width: 50px;
   height: 50px;
 }
-a:hover, .jelen{
-  color: #6495ed !important;
+a:hover{
+  color: #528eff !important;
+}
+.jelen{
+  color: #808abd !important;
+  text-decoration: 3px underline !important;
+}
+.kereso{
+  width: 500px !important;
+  height: 50px !important;
+  margin: auto !important;
+  margin-top: 200px !important;
+}
+.keresoi{
+  position: absolute;
+}
+.kereso input:focus{
+  box-shadow: none !important;
+}
+.kereso input, i{
+  border: none !important;
 }
