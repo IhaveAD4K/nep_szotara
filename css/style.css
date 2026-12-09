@@ -6,10 +6,9 @@ body {
   font-weight: 400;
   font-style: normal;
   background-color: #f1f4ff;
-
 }
 
-.navbar{
+.navbar, footer{
   background-color: #a3aace !important;
 }
 img{
@@ -21,7 +20,8 @@ a:hover{
 }
 .jelen{
   color: #808abd !important;
-  text-decoration: 3px underline !important;
+  border-bottom: 3px solid #808abd !important;
+
 }
 .kereso{
   width: 500px !important;
@@ -29,12 +29,21 @@ a:hover{
   margin: auto !important;
   margin-top: 200px !important;
 }
-.keresoi{
-  position: absolute;
-}
+
 .kereso input:focus{
   box-shadow: none !important;
 }
 .kereso input, i{
   border: none !important;
+}
+footer{
+  position: relative;
+  color: #174fb8;
+}
+footer a{
+  color: #fff;
+  text-decoration: none;
+}
+main{
+  min-height: 600px;
 }
