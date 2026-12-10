@@ -1,16 +1,81 @@
-async function velemenyMentes() {
-    try{
-        var response = await fetch("https://reeldev.hu/api/6b127f0e7f0b3731639179/velemenyek"), {
-            method: "POST",
-            headers:{
-                "Content-type": "application/json"
-            },body: JSON.stringify({
+var velemenyek = [];
 
+document.querySelector(".kuldes").addEventListener("click", () => {
+    var nev = document.querySelector(".nev");
+    var szoveg = document.querySelector(".szoveg");
+
+    if (nev.value == "" || szoveg.value == "") {
+        alert("Add meg a felhasználónevet és a véleményedet is!");
+    } else {
+        var velemeny = new Velemeny(nev.value, szoveg.value);
+        velemenyMentes(velemeny);
+
+        nev.value = szoveg.value = "";
+    }
+});
+
+async function velemenyMentes(velemeny) {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b127f0e7f0b3731639179/velemenyek", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({
+                "nev": velemeny.getNev(),
+                "velemeny": velemeny.getSzoveg()
             })
-        }
+        });
         var data = await response.json();
+
+        if (data["message"] == "Data created") {
+            alert("Sikeres mentés!");
+            velemenyekLekerese();
+        } else{
+            alert(JSON.stringify(data));
+        }
+    } catch (error) {
+        alert(error);
     }
 }
 
+async function velemenyekLekerese() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b127f0e7f0b3731639179/velemenyek");
+        var data = await response.json();
 
+        velemenyek = [];
+        if (Array.isArray(data)) { 
+            for (let i = 0; i < data.length; i++) {
+                velemenyek.push(new Velemeny(data[i].nev, data[i].velemeny));
+            }
+        }
 
+        kiir();
+    } catch (error) {
+        alert(error);
+    }
+}
+
+function kiir() {
+    if (velemenyek.length > 0) {
+        document.querySelector(".ures").classList.add("d-none");
+    } else {
+        document.querySelector(".ures").classList.remove("d-none");
+    }
+
+    var tarolo = document.querySelector(".velemenyek");
+    tarolo.innerHTML = "";
+
+    for (let i = 0; i < velemenyek.length; i++) {
+        tarolo.innerHTML += `
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">${velemenyek[i].getNev()}</h5>
+                    <p class="card-text">${velemenyek[i].getSzoveg()}</p>
+                </div>
+            </div>`;
+    }
+}
+
+velemenyekLekerese();
