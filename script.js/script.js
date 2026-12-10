@@ -1,11 +1,16 @@
 var velemenyek = [];
+const sikeresModal = new bootstrap.Modal('.sikeresModal', {
 
+})
+const uresinputModal = new bootstrap.Modal('.uresinputModal',{
+    
+})
 document.querySelector(".kuldes").addEventListener("click", () => {
     var nev = document.querySelector(".nev");
     var szoveg = document.querySelector(".szoveg");
 
     if (nev.value == "" || szoveg.value == "") {
-        alert("Add meg a felhasználónevet és a véleményedet is!");
+        uresinputModal.show();
     } else {
         var velemeny = new Velemeny(nev.value, szoveg.value);
         velemenyMentes(velemeny);
@@ -29,7 +34,7 @@ async function velemenyMentes(velemeny) {
         var data = await response.json();
 
         if (data["message"] == "Data created") {
-            alert("Sikeres mentés!");
+            sikeresModal.show();
             velemenyekLekerese();
         } else{
             alert(JSON.stringify(data));
