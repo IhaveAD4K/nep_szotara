@@ -83,4 +83,30 @@ function kiir() {
     }
 }
 
-velemenyekLekerese();
+velemenyekLekerese(); 
+
+
+var szo, ejtes, szinonima, ellentet;
+
+async function getSzotar(){
+    try{
+        var response = await  fetch("https://api.dictionaryapi.dev/api/v2/entries/en/hello");
+        var data = await response.json();
+        szo = data[0].word;
+        ejtes = data[0].phonetics[1].text;
+        szinonima = data[0].meanings[0].synonyms[0];
+        ellentet = data[0].meanings[0].antonyms[0];
+        if(ellentet == null){
+            alert("nincs")
+        }else{
+            alert(ellentet)
+        }
+        
+        
+        
+    }catch(error){
+        alert(error);
+    }
+}
+
+getSzotar();

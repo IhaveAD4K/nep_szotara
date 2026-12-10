@@ -50,3 +50,6 @@ footer a{
 main{
   min-height: 600px;
 }
+.kartyak .card{
+  width: 18rem;
+}
