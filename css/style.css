@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap');
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css");
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Scope+One&display=swap');
 
 body {
-  font-family: "Bowlby One", sans-serif;
+  font-family: "Scope one", sans-serif;
   font-weight: 400;
   font-style: normal;
   background-color: #f1f4ff;
 }
 
-.navbar, footer, header, .keresoGomg{
-  background-color: #a3aace !important;
-}
 .navbar, footer, header{
-    min-width: 200px;
+  background-color: #a3aace !important;
+  min-width: 200px;
+  font-family: "Bowlby One", sans-serif;
 }
 img{
   width: 50px;
@@ -26,9 +26,11 @@ a:hover{
   border-bottom: 3px solid #808abd !important;
 
 }
-.kereso, .keresoGomg{
+.kereso{
+ 
   height: 50px !important;
-
+  margin: auto !important;
+  margin-top: 200px !important;
 }
 
 .kereso input:focus{
@@ -50,6 +52,6 @@ footer a{
 main{
   min-height: 600px;
 }
-.kartyak .card{
+.kartyak .card, .velemenykartya{
   width: 18rem;
 }
