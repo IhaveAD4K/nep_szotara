@@ -23,21 +23,21 @@
                     </button>
                     <div class="collapse navbar-collapse " id="navbarSupportedContent">
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
-                            <li class="nav-item mx-4">
-                                <a class="nav-link active text-white jelen " href="index.html">Szótár</a>
+                            <li class="nav-item mx-4  ">
+                                <a class="nav-link active text-white jelen fw-bold fs-5" href="index.html">Szótár</a>
                             </li>
-                            <li class="nav-item mx-4">
-                                <a class="nav-link active text-white " aria-current="page"
+                            <li class="nav-item mx-4 ">
+                                <a class="nav-link active text-white fw-bold fs-5" aria-current="page"
                                     href="konvtar.html">Könyvtár</a>
                             </li>
-                            <li class="nav-item mx-4">
-                                <a class="nav-link text-white " href="szokartyak.html">Szókártyák</a>
+                            <li class="nav-item mx-4 ">
+                                <a class="nav-link text-white fw-bold fs-5" href="szokartyak.html">Szókártyák</a>
                             </li>
-                            <li class="nav-item mx-4">
-                                <a class="nav-link text-white " href="kviz.html">Kvíz</a>
+                            <li class="nav-item mx-4 ">
+                                <a class="nav-link text-white fw-bold fs-5" href="kviz.html">Kvíz</a>
                             </li>
-                            <li class="nav-item mx-4">
-                                <a class="nav-link text-white " href="rolunk.html">Rólunk</a>
+                            <li class="nav-item mx-4 ">
+                                <a class="nav-link text-white fw-bold fs-5" href="rolunk.html">Rólunk</a>
                             </li>
                         </ul>
                     </div>
@@ -46,23 +46,24 @@
         </div>
     </header>
     <main>
-        <section class="my-5">
-            <div class="d-flex justify-content-center">
-                <div class="row ">
-                    <div class="input-group kereso grid col-lg-6">
-                        <i class="bi bi-search input-group-text bg-white "></i>
+        <section class="container my-5 d-flex justify-content-center">
+            <div class="card keresKartya">
+                <div class="card-body">
+                    <h5 class="card-title text-center">Keressen angol szót!</h5>
+                    <p class="card-text input-group kereso"><i class="bi bi-search input-group-text bg-white "></i>
                         <input type="text" class=" form-control keresoSzo" placeholder="search..." aria-label="Username"
-                            aria-describedby="basic-addon1" >
-                    </div>
-                    <div class="col-lg-6"><button class="btn keresoGomg  text-white">search</button></div>
+                            aria-describedby="basic-addon1">
+                        <button class="btn keresoGomg  text-white">search</button>
+                    </p>
+
                 </div>
             </div>
         </section>
         <section class="my-5">
             <div class="container w-50">
-                    <p class="text-center nincsTalalat"><!-- Nins találat! <i class="bi bi-ban"> --></i></p>
-                    <div class="keresoTartalom">
-                    </div>
+                <p class="text-center nincsTalalat"></p>
+                <div class="keresoTartalom">
+                </div>
             </div>
         </section>
     </main>
@@ -81,6 +82,23 @@
         </div>
         <p class="text-center"> &copy; Minden jog fenntartva!</p>
     </footer>
+
+    <div class="modal" id="exampleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success">
+                    <h5 class="modal-title  text-white">Sikeres mentés!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>A szót sikeresen mentve a könyvtárba! </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js/bootstrap.bundle.min.js"></script>
     <script src="script.js/scriptIndex.js"></script>
