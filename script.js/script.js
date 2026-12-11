@@ -74,7 +74,7 @@ function kiir() {
 
     for (let i = 0; i < velemenyek.length; i++) {
         tarolo.innerHTML += `
-            <div class="card" style="width: 18rem;">
+            <div class="card velemenykartya">
                 <div class="card-body">
                     <h5 class="card-title">${velemenyek[i].getNev()}</h5>
                     <p class="card-text">${velemenyek[i].getSzoveg()}</p>
