@@ -86,7 +86,7 @@ function kiir() {
 velemenyekLekerese(); 
 
 
-var szo, ejtes, szinonima, ellentet;
+var szo, ejtes, szinonima, ellentet, szofaj;
 
 async function getSzotar(){
     try{
@@ -96,6 +96,7 @@ async function getSzotar(){
         ejtes = data[0].phonetics[1].text;
         szinonima = data[0].meanings[0].synonyms[0];
         ellentet = data[0].meanings[0].antonyms[0];
+        szofaj = data[0].meanings[0].partOfSpeech[0];
         if(ellentet == null){
             alert("nincs")
         }else{
@@ -108,5 +109,6 @@ async function getSzotar(){
         alert(error);
     }
 }
+
 
 getSzotar();
