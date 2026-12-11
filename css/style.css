@@ -8,9 +8,11 @@ body {
   background-color: #f1f4ff;
 }
 
-.navbar, footer, header{
+.navbar, footer, header, .keresoGomg{
   background-color: #a3aace !important;
-  min-width: 200px;
+}
+.navbar, footer, header{
+    min-width: 200px;
 }
 img{
   width: 50px;
@@ -24,11 +26,9 @@ a:hover{
   border-bottom: 3px solid #808abd !important;
 
 }
-.kereso{
- 
+.kereso, .keresoGomg{
   height: 50px !important;
-  margin: auto !important;
-  margin-top: 200px !important;
+
 }
 
 .kereso input:focus{
