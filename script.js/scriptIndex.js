@@ -1,4 +1,4 @@
-var szo, ejtes, szinonima, ellentet, szofaj, pelda;
+var szo, ejtes;
 
 document.querySelector(".keresoGomg").addEventListener("click", () => {
     getSzotar();
@@ -12,13 +12,44 @@ async function getSzotar() {
         var data = await response.json();
         szo = data[0].word;
         ejtes = data[0].phonetics[1].text;
-        var szofajok = [];
-        var szinonimak = [];
-        var ellentetek = [];
-        for (let index = 0; index < data[0].meanings[0].synonyms.length; index++) {
-            szinonima = data[0].meanings[0].synonyms[index];
-            szinonimak.push(szinonima);
+        var szofajTomb = [];
+        var szinonimaTomb = [];
+        var ellentetekTomb = [];
+        var peldaTomb = [];
+        for (let index = 0; index < data[0].meanings.length; index++) {
+            szofajok = data[0].meanings[index].partOfSpeech;
+            szofajTomb.push(szofajok);
         }
+        for (let index = 0; index < data[0].meanings.length; index++) {
+            var szinonimak = data[0].meanings[index].synonyms;
+            for (let i = 0; i < szinonimak.length; i++) {
+                if(!szinonimaTomb.includes(szinonimak[i])){
+                    szinonimaTomb.push(szinonimak[i]);
+                }
+                
+            }
+        }
+        for (let index = 0; index < data[0].meanings.length; index++) {
+            var ellentetek = data[0].meanings[index].antonyms;
+            for (let i = 0; i < ellentetek.length; i++) {
+                if(!ellentetekTomb.includes(ellentetek[i])){
+                    ellentetekTomb.push(ellentetek[i]);
+                }
+                
+            }
+        }
+        for (let index = 0; index < data[0].meanings.length; index++) {
+            var defenicio = data[0].meanings[index].definitions;
+            for (let i = 0; i < defenicio.length; i++) {
+                var peldak = defenicio[i].example;
+
+                if(!peldaTomb.includes(peldak)  ){
+                    peldaTomb.push(peldak);
+                }
+            }
+        }
+        
+        
        /*  for (let index = 0; index < szofajHossz; index++) {
             
             ellentet = data[0].meanings[index].antonyms[0];
@@ -36,10 +67,10 @@ async function getSzotar() {
                                     <h5 class="card-title">${szo}</h5>
                                     <h6 class="card-subtitle mb-2 text-body-secondary">${ejtes}</h6>
                                     <ul class="card-text">
-                                         <li>Szófajok: ${szofajok}</li>
-                                         <li>Szinonima:<br> ${szinonimak == null ? "nincs" : szinonimak}</li> 
-                                         <li>Ellentétek: ${ellentet == null ? "nincs" : ellentetek}</li>
-                                         <li>Példa: ${pelda}</li>
+                                         <li><span class="fw-bold">Szófajok:</span><br> ${szofajTomb.length == 0  ? "nincs tatálat" : szofajTomb.join(", ")}</li>
+                                         <li><span class="fw-bold">Szinonima:</span><br> ${szinonimaTomb.length == 0 ? "nincs tatálat" : szinonimaTomb.join(", ")}</li> 
+                                         <li><span class="fw-bold">Ellentétek:</span><br> ${ellentetekTomb.length == 0  ? "nincs tatálat" : ellentetekTomb.join(", ")}</li>
+                                         <li><span class="fw-bold">Példa:</span> ${peldaTomb.length == 0 ? "nincs találat" : peldaTomb.join("<br>")}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -50,3 +81,4 @@ async function getSzotar() {
     }
 }
 /* hozzáadni egy if else */
+/* cat szónál nincs példa ? */

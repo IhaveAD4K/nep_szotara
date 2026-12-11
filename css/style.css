@@ -10,9 +10,11 @@ body {
 }
 
 .navbar, footer, header{
-  background-color: #a3aace !important;
   min-width: 200px;
   font-family: "Bowlby One", sans-serif;
+}
+.keresoGomg, .navbar, footer, header{
+    background-color: #a3aace !important;
 }
 img{
   width: 50px;
