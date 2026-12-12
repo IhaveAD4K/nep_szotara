@@ -65,10 +65,11 @@ main{
   background-color: #42475e !important;
   border: none;
 }
+
 .szo{
   background-color: #42475e;
-  cursor: grab;
   color: #fff;
+  cursor: grab;
   user-select: none;
 }
 .zonaTartalom{

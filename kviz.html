@@ -24,20 +24,20 @@
                     <div class="collapse navbar-collapse " id="navbarSupportedContent">
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
                             <li class="nav-item mx-4">
-                                <a class="nav-link active text-white fw-bold fs-5" href="index.html">Szótár</a>
+                                <a class="nav-link active text-white  " href="index.html">Szótár</a>
                             </li>
                             <li class="nav-item mx-4">
-                                <a class="nav-link active text-white fw-bold fs-5" aria-current="page"
+                                <a class="nav-link active text-white " aria-current="page"
                                     href="konvtar.html">Könyvtár</a>
                             </li>
                             <li class="nav-item mx-4">
-                                <a class="nav-link text-white fw-bold fs-5" href="szokartyak.html">Szókártyák</a>
+                                <a class="nav-link text-white " href="szokartyak.html">Szókártyák</a>
                             </li>
                             <li class="nav-item mx-4">
-                                <a class="nav-link text-white jelen fw-bold fs-5" href="kviz.html">Kvíz</a>
+                                <a class="nav-link text-white jelen" href="kviz.html">Kvíz</a>
                             </li>
                             <li class="nav-item mx-4">
-                                <a class="nav-link text-white fw-bold fs-5" href="rolunk.html">Rólunk</a>
+                                <a class="nav-link text-white " href="rolunk.html">Rólunk</a>
                             </li>
                         </ul>
                     </div>
@@ -46,9 +46,9 @@
         </div>
     </header>
     <main>
-        <section class="container">
+        <section class="container py-4">
             <h1>Kvíz</h1>
-                  <p>Húzd a szavakat a megfelelő szófaj mezőbe, majd nyomd meg az ellenőrzés gombot!</p>
+            <p>Húzd a szavakat a megfelelő szófaj mezőbe, majd nyomd meg az ellenőrzés gombot!</p>
 
             <div class="szavak zonaTartalom d-flex flex-wrap justify-content-center gap-3 p-3 mb-4" data-szofaj=""></div>
 
@@ -79,13 +79,10 @@
                 </div>
             </div>
 
-            <div class="text-center p-3">
+            <div class="text-center mt-4">
                 <button class="btn btn-primary text-white ellenorzes">Ellenőrzés</button>
                 <button class="btn btn-primary text-white ujJatek ms-2">Új játék</button>
             </div>
-
-            
-
         </section>
     </main>
     <footer class="py-3 text-center">
@@ -102,8 +99,7 @@
         </div>
         <p class="text-center"> &copy; Minden jog fenntartva!</p>
     </footer>
-
-      <div class="modal fade eredmenyModal" tabindex="-1">
+    <div class="modal fade eredmenyModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -120,7 +116,8 @@
         </div>
     </div>
     <script src="script.js/bootstrap.bundle.min.js"></script>
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="script.js/kvizScript.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js/kviz.js"></script>
+</body>
 
 </html>
