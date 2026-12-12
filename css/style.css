@@ -65,3 +65,19 @@ main{
   background-color: #42475e !important;
   border: none;
 }
+.szo{
+  background-color: #42475e;
+  cursor: grab;
+  color: #fff;
+  user-select: none;
+}
+.zonaTartalom{
+  min-height: 110px;
+}
+.zona{
+  border: 2px dashed #a3aace;
+}
+.zona .card-header{
+  background-color: #a3aace;
+  color: #fff;
+}

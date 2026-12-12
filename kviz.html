@@ -15,7 +15,7 @@
             <nav class="navbar navbar-expand-lg bg-body-tertiary py-3 ">
                 <div class="container">
                     <p class="navbar-brand text-white mt-3 "><img src="img/csillaglogo.png" alt="logo"
-                            title="logo">NépSzótára</p>
+                            title="logo">NépSzótár</p>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -46,8 +46,43 @@
         </div>
     </header>
     <main>
-        <section>
+        <section class="container">
             <h1>Kvíz</h1>
+                  <p>Húzd a szavakat a megfelelő szófaj mezőbe, majd nyomd meg az ellenőrzés gombot!</p>
+
+            <div class="szavak zonaTartalom d-flex flex-wrap justify-content-center gap-3 p-3 mb-4" data-szofaj=""></div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card zona">
+                        <div class="card-header">Főnév</div>
+                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="noun"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card zona">
+                        <div class="card-header">Ige</div>
+                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="verb"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card zona">
+                        <div class="card-header">Melléknév</div>
+                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="adjective"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card zona">
+                        <div class="card-header">Határozószó</div>
+                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="adverb"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center p-3">
+                <button class="btn btn-primary text-white ellenorzes">Ellenőrzés</button>
+                <button class="btn btn-primary text-white ujJatek ms-2">Új játék</button>
+            </div>
 
             
 
@@ -67,8 +102,26 @@
         </div>
         <p class="text-center"> &copy; Minden jog fenntartva!</p>
     </footer>
+      <div class="modal fade eredmenyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Eredmény</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="eredmenySzoveg"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="script.js/bootstrap.bundle.min.js"></script>
-    <script src="script.js/script.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js/kvizScript.js"></script>
+
 </body>
 
 </html>
