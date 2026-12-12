@@ -3,7 +3,6 @@ var szofajTomb = [];
 var szinonimaTomb = [];
 var ellentetekTomb = [];
 var peldaTomb = [];
-var elmentettSzavak = [];
 
 document.querySelector(".keresoGomg").addEventListener("click", () => {
     getSzotar();
@@ -87,7 +86,7 @@ async function getSzotar() {
                         </div> 
             `;
 
-        
+
     } catch (error) {
         document.querySelector(".keresoTartalom").innerHTML = "";
         document.querySelector(".nincsTalalat").innerHTML = `Nins találat! <i class="bi bi-ban text-danger"></i>`;
@@ -96,12 +95,29 @@ async function getSzotar() {
 
 document.querySelector(".mentve").addEventListener("click", () => {
     magyarSzo = document.querySelector(".magyarSzo").value;
+    magyarSzo.trim();
     magyarSzo.toLowerCase();
-    mentve();
+    if(magyarSzo == "" || magyarSzo[0] == " " || magyarSzo < 0 ||magyarSzo > 0){
+        document.querySelector(".modal .modal-body .magyarSzo").classList.add("border-danger");
+        document.querySelector(".figyelmezteto").innerHTML = "Nem lehet üres és nem lehet szám!";
+    }else{
+        document.querySelector(".modal .modal-body .magyarSzo").classList.remove("border-danger");
+        document.querySelector(".figyelmezteto").innerHTML = "";
+        mentve();
+    }
 })
+var nemMentem = false;
+async function mentve() {
+    var response = await fetch("https://reeldev.hu/api/6b127f2587521749058823/nepSzotar");
+    var data = await response.json();
+    for (let i = 0; i < data.length; i++) {
+        const dataSzo = data[i].angolszo;
+        if (szo == dataSzo) {
+            nemMentem = true;
+        }
+    }
 
-function mentve() {
-    if (elmentettSzavak.includes(szo)) {
+    if (nemMentem == true) {
         document.querySelector(".modal .modal-header").classList.add("bg-warning");
         document.querySelector(".modal .modal-title").classList.add("text-white");
         document.querySelector(".modal .modal-header").innerHTML = `<h5 class="modal-title  text-white">Már van ilyen mentett szava!</h5>
@@ -136,7 +152,6 @@ function vissza() {
 
 async function mentes() {
     try {
-        
         var response = await fetch("https://reeldev.hu/api/6b127f2587521749058823/nepSzotar", {
             method: "POST",
             headers: {
@@ -155,7 +170,6 @@ async function mentes() {
         var data = await response.json();
         if (data["message"] == "Data created") {
             sikerModal();
-            szoMentes = new MentettSzavak(szo, magyarSzo, ejtes, szofajTomb, szinonimaTomb, ellentetekTomb, peldaTomb);
         }
     } catch (error) {
         alert("Hiba " + error)
