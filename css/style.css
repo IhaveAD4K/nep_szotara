@@ -30,7 +30,7 @@ a:hover{
   border-bottom: 3px solid #808abd !important;
 
 }
-.kereso input:focus{
+.accordion-button:focus, .kereso input:focus{
   box-shadow: none !important;
 }
 .kereso input, i{

@@ -32,7 +32,7 @@ class MentettSzavak {
     }
     setEjtes(ejtes) {
         if (ejtes == "" || ejtes == " " || ejtes < 0 || ejtes > 0) {
-            this.#ejtes = "Nincs ejtés";
+            this.#ejtes = "Nincs kiejtése";
         } else {
             this.#ejtes = ejtes;
         }
@@ -40,14 +40,14 @@ class MentettSzavak {
     }
     setSzofajTomb(szofajTomb) {
         if (szofajTomb.length == 0) {
-            this.#szofajTomb = "Ürestömb";
+            this.#szofajTomb = "Nincs szófaja";
         } else {
             this.#szofajTomb = szofajTomb;
         }
     }
     setSzinonimaTomb(szinonimaTomb) {
         if (szinonimaTomb.length == 0) {
-            this.#szinonimaTomb = "Üres tömb";
+            this.#szinonimaTomb = "Nincs szinonimája";
         } else {
             this.#szinonimaTomb = szinonimaTomb;
         }
@@ -55,7 +55,7 @@ class MentettSzavak {
     }
     setEllentetTomb(ellentetekTomb) {
         if (ellentetekTomb.length == 0) {
-            this.#ellentetekTomb = "Üres tömb";
+            this.#ellentetekTomb = "Nincs ellentéte";
         } else {
             this.#ellentetekTomb = ellentetekTomb;
         }
@@ -63,7 +63,7 @@ class MentettSzavak {
     }
     setPeldaTomb(peldaTomb) {
         if (peldaTomb.length == 0) {
-            this.#peldaTomb = "Üres tömb";
+            this.#peldaTomb = "Nincs példamondata";
         } else {
             this.#peldaTomb = peldaTomb;
         }
@@ -91,11 +91,6 @@ class MentettSzavak {
     getPeldaTomb() {
         return this.#peldaTomb;
     }
-
-    mente(){
-        
-    }
-
     toString() {
         return "{" + this.getAngol() + ";" + this.getEjtes() + ";" + this.getMagyar() + ";" + this.getSzofajTomb() + ";" + this.getSzinonimaTomb() + ";" + this.getEllentetTomb() + ";" + this.getPeldaTomb() + "}";
     }

@@ -1,4 +1,4 @@
-var szo, ejtes, magyarSzo;
+var szo, ejtes, magyarSzo, szoMentes;
 var szofajTomb = [];
 var szinonimaTomb = [];
 var ellentetekTomb = [];
@@ -20,6 +20,11 @@ async function getSzotar() {
         var response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + keresettSzo);
         var data = await response.json();
         szo = data[0].word;
+        szofajTomb = [];
+        szinonimaTomb = [];
+        ellentetekTomb = [];
+        peldaTomb = [];
+
 
         for (let index = 0; index < data[0].phonetics.length; index++) {
             var e = data[0].phonetics[index].text;
@@ -57,7 +62,7 @@ async function getSzotar() {
             for (let i = 0; i < defenicio.length; i++) {
                 var peldak = defenicio[i].example;
 
-                if (peldak == true && !peldaTomb.includes(peldak)) {
+                if (peldak && !peldaTomb.includes(peldak)) {
                     peldaTomb.push(peldak);
                 }
             }
@@ -81,6 +86,8 @@ async function getSzotar() {
                             </div>
                         </div> 
             `;
+
+        
     } catch (error) {
         document.querySelector(".keresoTartalom").innerHTML = "";
         document.querySelector(".nincsTalalat").innerHTML = `Nins találat! <i class="bi bi-ban text-danger"></i>`;
@@ -88,9 +95,9 @@ async function getSzotar() {
 }
 
 document.querySelector(".mentve").addEventListener("click", () => {
-    mentve();
     magyarSzo = document.querySelector(".magyarSzo").value;
     magyarSzo.toLowerCase();
+    mentve();
 })
 
 function mentve() {
@@ -126,9 +133,11 @@ function vissza() {
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Mégsem</button>`
 }
 
+
 async function mentes() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b127f2587521749058823/nepSzotarSzavak", {
+        
+        var response = await fetch("https://reeldev.hu/api/6b127f2587521749058823/nepSzotar", {
             method: "POST",
             headers: {
                 "content-type": "application/json"
@@ -146,6 +155,7 @@ async function mentes() {
         var data = await response.json();
         if (data["message"] == "Data created") {
             sikerModal();
+            szoMentes = new MentettSzavak(szo, magyarSzo, ejtes, szofajTomb, szinonimaTomb, ellentetekTomb, peldaTomb);
         }
     } catch (error) {
         alert("Hiba " + error)
