@@ -1,4 +1,8 @@
-var szo, ejtes;
+var szo, ejtes, magyarSzo;
+var szofajTomb = [];
+var szinonimaTomb = [];
+var ellentetekTomb = [];
+var peldaTomb = [];
 var elmentettSzavak = [];
 
 document.querySelector(".keresoGomg").addEventListener("click", () => {
@@ -16,11 +20,15 @@ async function getSzotar() {
         var response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + keresettSzo);
         var data = await response.json();
         szo = data[0].word;
-        ejtes = data[0].phonetics[1].text;
-        var szofajTomb = [];
-        var szinonimaTomb = [];
-        var ellentetekTomb = [];
-        var peldaTomb = [];
+
+        for (let index = 0; index < data[0].phonetics.length; index++) {
+            var e = data[0].phonetics[index].text;
+            if (ejtes != undefined) {
+                ejtes = e;
+            } else {
+                ejtes = "";
+            }
+        }
 
         for (let index = 0; index < data[0].meanings.length; index++) {
             szofajok = data[0].meanings[index].partOfSpeech;
@@ -61,7 +69,7 @@ async function getSzotar() {
                             <div class="card szokartya">
                                 <div class="card-body ">
                                     <h5 class="card-title">${szo}</h5>
-                                    <h6 class="card-subtitle mb-2 text-body-secondary">${ejtes}</h6>
+                                    <h6 class="card-subtitle mb-2 text-body-secondary">${ejtes == "" ? "nincs kiejtés" : ejtes}</h6>
                                     <ul class="card-text">
                                          <li><span class="fw-bold">Szófajok:</span><br> ${szofajTomb.length == 0 ? "nincs tatálat" : szofajTomb.join(", ")}</li>
                                          <li><span class="fw-bold">Szinonima:</span><br> ${szinonimaTomb.length == 0 ? "nincs tatálat" : szinonimaTomb.join(", ")}</li> 
@@ -81,7 +89,8 @@ async function getSzotar() {
 
 document.querySelector(".mentve").addEventListener("click", () => {
     mentve();
-    var magyarSzo = document.querySelector(".magyarSzo").value;
+    magyarSzo = document.querySelector(".magyarSzo").value;
+    magyarSzo.toLowerCase();
 })
 
 function mentve() {
@@ -93,14 +102,17 @@ function mentve() {
         document.querySelector(".modal .modal-body").innerHTML = ` <p> </p>`
         document.querySelector(".modal .modal-footer").innerHTML = `<button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="vissza()">Ok</button>`
     } else {
-        elmentettSzavak.push(szo);
-        document.querySelector(".modal .modal-header").classList.add("bg-success");
-        document.querySelector(".modal .modal-title").classList.add("text-white");
-        document.querySelector(".modal .modal-header").innerHTML = `<h5 class="modal-title  text-white">Sikeres mentés!</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>`
-        document.querySelector(".modal .modal-body").innerHTML = ` <p>A szó sikeresen mentve a könyvtárba! </p>`
-        document.querySelector(".modal .modal-footer").innerHTML = `<button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="vissza()">Ok</button>`
+        mentes();
     }
+}
+function sikerModal() {
+    elmentettSzavak.push(szo);
+    document.querySelector(".modal .modal-header").classList.add("bg-success");
+    document.querySelector(".modal .modal-title").classList.add("text-white");
+    document.querySelector(".modal .modal-header").innerHTML = `<h5 class="modal-title  text-white">Sikeres mentés!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>`
+    document.querySelector(".modal .modal-body").innerHTML = ` <p>A szó sikeresen mentve a könyvtárba! </p>`
+    document.querySelector(".modal .modal-footer").innerHTML = `<button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="vissza()">Ok</button>`
 }
 function vissza() {
     document.querySelector(".modal .modal-header").classList.remove("bg-warning");
@@ -113,3 +125,29 @@ function vissza() {
     document.querySelector(".modal .modal-footer").innerHTML = `<button type="button" class="btn btn-secondary " onclick="mentve()"  data-bs-target="#exampleModal">Ok</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Mégsem</button>`
 }
+
+async function mentes() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b127f2587521749058823/nepSzotarSzavak", {
+            method: "POST",
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                "angolszo": szo,
+                "ejtes": ejtes,
+                "magyarszo": magyarSzo,
+                "szofajok": szofajTomb,
+                "szinonimak": szinonimaTomb,
+                "ellentetek": ellentetekTomb,
+                "peldak": peldaTomb
+            })
+        });
+        var data = await response.json();
+        if (data["message"] == "Data created") {
+            sikerModal();
+        }
+    } catch (error) {
+        alert("Hiba " + error)
+    }
+} 
