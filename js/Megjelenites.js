@@ -129,7 +129,7 @@ class Megjelenites {
 
     }
     toString() {
-        return "{" + this.getContainer() +";"+ this.getAngol() +";"+ this.getMagyar() +";"+ this.getEjtes() +";"+ this.getSzofajok() +";"+ this.getSzinonimak() +";"+ this.getEllentetek() +";"+ this.getPelda() +";"+ this.getIndex() +";"+ "}";
+        return "{"+ this.getAngol() +";"+ this.getMagyar() +";"+ this.getEjtes() +";"+ this.getSzofajok() +";"+ this.getSzinonimak() +";"+ this.getEllentetek() +";"+ this.getPelda() +";"+ this.getIndex() +";"+ "}";
     }
 
 }
