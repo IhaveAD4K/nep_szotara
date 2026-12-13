@@ -8,11 +8,17 @@ class Velemeny{
     }
 
     setNev(nev){
-        this.#nev = nev;
+        if(nev.length > 3){
+                    this.#nev = nev;
+        }else{
+            this.#nev = "névtelen"
+        }
     }
 
     setSzoveg(szoveg){
+        if(szoveg.length >2){
         this.#szoveg = szoveg;
+        }
     }
 
     getNev(){
