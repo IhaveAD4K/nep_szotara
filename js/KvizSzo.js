@@ -12,6 +12,8 @@ class KvizSzo {
     setSzo(szo) {
         if (szo != "") {
             this.#szo = szo;
+        }else{
+            this.#szo = "nincs"
         }
 
     }
@@ -19,14 +21,15 @@ class KvizSzo {
     setSzofajok(szofajok) {
         if (szofajok != "") {
             this.#szofajok = szofajok;
+        } else{
+            this.#szofajok = "nincs"
         }
 
     }
 
     setValasz(valasz) {
-        if (valasz != "") {
             this.#valasz = valasz;
-        }
+    
 
     }
 

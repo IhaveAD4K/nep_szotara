@@ -8,7 +8,7 @@ class Velemeny{
     }
 
     setNev(nev){
-        if(nev.length > 3){
+        if(nev.length > 3 || nev!=""){
             this.#nev = nev;
         }else{
             this.#nev = "névtelen"
@@ -16,8 +16,11 @@ class Velemeny{
     }
 
     setSzoveg(szoveg){
-        if(szoveg.length >2){
+        if(szoveg.length >0 || szoveg!=""){
         this.#szoveg = szoveg;
+        }
+        else{
+            this.#szoveg = "nincs szöveg"
         }
     }
 
