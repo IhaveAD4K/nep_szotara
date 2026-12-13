@@ -129,7 +129,6 @@ async function mentve() {
     }
 }
 function sikerModal() {
-    elmentettSzavak.push(szo);
     document.querySelector(".modal .modal-header").classList.add("bg-success");
     document.querySelector(".modal .modal-title").classList.add("text-white");
     document.querySelector(".modal .modal-header").innerHTML = `<h5 class="modal-title  text-white">Sikeres mentés!</h5>
@@ -172,6 +171,6 @@ async function mentes() {
             sikerModal();
         }
     } catch (error) {
-        alert("Hiba " + error)
+        console.log(error)
     }
 } 
