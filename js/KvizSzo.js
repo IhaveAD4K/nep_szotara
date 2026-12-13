@@ -29,8 +29,6 @@ class KvizSzo {
 
     setValasz(valasz) {
             this.#valasz = valasz;
-    
-
     }
 
     getSzo() {
