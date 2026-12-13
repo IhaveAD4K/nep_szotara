@@ -1,4 +1,6 @@
-var velemeny = new Velemeny("Anna", "Nagyon tetszik ");
+var velemeny = new Velemeny("Anna", "Nagyon tetszik");
+
+console.assert(velemeny.toString() === "{ Anna; Nagyon tetszik }", "Hiba a construktor működésében");
 
 velemeny.setNev("A");
 console.assert(velemeny.getNev() === "névtelen", "Hiba a getNev() metódusban, engedi a nem megfelelő nevet");
