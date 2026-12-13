@@ -9,7 +9,7 @@ class Velemeny{
 
     setNev(nev){
         if(nev.length > 3){
-                    this.#nev = nev;
+            this.#nev = nev;
         }else{
             this.#nev = "névtelen"
         }
