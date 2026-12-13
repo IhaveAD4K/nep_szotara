@@ -26,7 +26,7 @@ class Megjelenites{
                     </h2>
                     <div id="collapse${i}" class="accordion-collapse collapse " data-bs-parent="#accordionExample">
                         <div class="accordion-body ">
-                           <ul><li><span class="fw-bold">Kiejtés:</span><br> ${szo.ejtes}</li>
+                           <ul><li><span class="fw-bold">Kiejtés:</span><br> ${szo.ejtes.length == 0 ? "Nincs kiejtés" : szo.ejtes}</li>
                                 <li><span class="fw-bold">Szófajok:</span><br> ${szo.szofajok.length == 0 ? "Nincs szófaj" : szo.szofajok}</li>
                                 <li><span class="fw-bold">Szinonima:</span><br> ${szo.szinonimak.length == 0 ? "Nincs szinonima" : szo.szinonimak}</li> 
                                 <li><span class="fw-bold">Ellentétek:</span><br> ${szo.ellentetek.length == 0 ? "Nincs ellentet" : szo.ellentetek}</li>
