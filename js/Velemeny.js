@@ -32,4 +32,7 @@ class Velemeny{
         return this.#szoveg;
     }
 
+    toString(){
+        return "{ "+ this.getNev()+"; "+ this.getSzoveg()+" }"
+    }
 }
