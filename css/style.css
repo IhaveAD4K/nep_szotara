@@ -82,7 +82,7 @@ main{
   background-color: #a3aace;
   color: #fff;
 }
-.szoKartyak .card{
+.szoKartyak .card, .mondatKartyak .card{
   width: 30rem;
 }
 .kep{
