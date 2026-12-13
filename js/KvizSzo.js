@@ -1,34 +1,28 @@
-class KvizSzo {
+class KvizSzo{
     #szo;
     #szofajok;
     #valasz;
 
-    constructor(szo, szofajok) {
+    constructor(szo, szofajok){
         this.setSzo(szo);
         this.setSzofajok(szofajok);
         this.setValasz("");
     }
 
-    setSzo(szo) {
+   setSzo(szo) {
         if (szo != "") {
             this.#szo = szo;
         }
-
     }
-
-    setSzofajok(szofajok) {
+       setSzofajok(szofajok) {
         if (szofajok != "") {
             this.#szofajok = szofajok;
         }
-
     }
-
-    setValasz(valasz) {
+      setValasz(valasz) {
         if (valasz != "") {
             this.#valasz = valasz;
         }
-
-    }
 
     getSzo() {
         return this.#szo;
@@ -51,4 +45,4 @@ class KvizSzo {
         return false;
     }
 
-}   
+}
