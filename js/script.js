@@ -1,6 +1,3 @@
-
-
-
 var velemenyek = [];
 const sikeresModal = new bootstrap.Modal('.sikeresModal', {
 

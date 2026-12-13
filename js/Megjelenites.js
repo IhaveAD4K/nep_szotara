@@ -1,49 +1,111 @@
-class Megjelenites{
+class Megjelenites {
+    #angolSzo;
+    #magyarSzo;
+    #ejtes;
+    #szofajok = [];
+    #szinonimak = [];
+    #ellentetek = [];
+    #peldak = [];
     #container;
-    constructor(container){
+    #index;
+    constructor(container, angolSzo, magyarSzo, ejtes, szofajok, szinonimak, ellentetek, peldak, i) {
         this.setContainer(container);
+        this.setAngol(angolSzo);
+        this.setMagyar(magyarSzo);
+        this.setEjtes(ejtes);
+        this.setSzofajok(szofajok);
+        this.setSzinonimak(szinonimak);
+        this.setEllentetek(ellentetek);
+        this.setPelda(peldak);
+        this.setIndex(i);
     }
-    setContainer(container){
+    setContainer(container) {
         this.#container = document.querySelector(container)
     }
-    getContainer(){
+    setAngol(angolSzo) {
+        if (angolSzo < 0 || angolSzo > 0 || angolSzo == "" || angolSzo == " ") {
+            this.#angolSzo = "Nincs angol szó"
+        } else {
+            this.#angolSzo = angolSzo;
+        }
+    }
+    setMagyar(magyarSzo) {
+        if (magyarSzo < 0 || magyarSzo > 0 || magyarSzo == "" || magyarSzo == " ") {
+            this.#magyarSzo = "Nincs magyar szó"
+        } else {
+            this.#magyarSzo = magyarSzo;
+        }
+    }
+    setEjtes(ejtes) {
+        if (ejtes < 0 || ejtes > 0 || ejtes == "" || ejtes == " ") {
+            this.#ejtes = "Nincs kiejtés"
+        } else {
+            this.#ejtes = ejtes;
+        }
+    }
+    setSzofajok(szofajok) {
+        if (szofajok.length == 0) {
+            this.#szofajok = "Nincs szófaj"
+        } else {
+            this.#szofajok = szofajok;
+        }
+    }
+    setSzinonimak(szinonimak) {
+        if (szinonimak.length == 0) {
+            this.#szinonimak = "Nincs szinonima"
+        } else {
+            this.#szinonimak = szinonimak;
+        }
+    }
+    setEllentetek(ellentetek) {
+        if (ellentetek.length == 0) {
+            this.#ellentetek = "Nincs ellentet"
+        } else {
+            this.#ellentetek = ellentetek;
+        }
+    }
+    setPelda(peldak) {
+        if (peldak.length == 0) {
+            this.#peldak = "Nincs példa"
+        } else {
+            this.#peldak = peldak;
+        }
+    }
+    setIndex(index){
+        if(index < 0){
+            this.#index = 0;
+        }else{
+            this.#index = index;
+        }
+    }
+    getContainer() {
         return this.#container;
     }
-     async mentesKonyvtarba() {
-        try {
-            var response = await fetch("https://reeldev.hu/api/6b127f2587521749058823/nepSzotar");
-            var data = await response.json();
-            this.#container.innerHTML = "";
-            for (let i = 0; i < data.length; i++) {
-                const szo = data[i];
+    mentesKonyvtarba() {
                 this.#container.innerHTML += `
                 <div class="accordion-item ">
                     <h2 class="accordion-header">
                         <button class="accordion-button " type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapse${i}" aria-expanded="true" aria-controls="collapse${i}">
-                            ${szo.angolszo} - ${szo.magyarszo}
+                            data-bs-target="#collapse${this.#index}" aria-expanded="true" aria-controls="collapse${this.#index}">
+                            ${this.#angolSzo} - ${this.#magyarSzo}
                         </button>
                     </h2>
-                    <div id="collapse${i}" class="accordion-collapse collapse " data-bs-parent="#accordionExample">
+                    <div id="collapse${this.#index}" class="accordion-collapse collapse " data-bs-parent="#accordionExample">
                         <div class="accordion-body ">
-                           <ul><li><span class="fw-bold">Kiejtés:</span><br> ${szo.ejtes.length == 0 ? "Nincs kiejtés" : szo.ejtes}</li>
-                                <li><span class="fw-bold">Szófajok:</span><br> ${szo.szofajok.length == 0 ? "Nincs szófaj" : szo.szofajok}</li>
-                                <li><span class="fw-bold">Szinonima:</span><br> ${szo.szinonimak.length == 0 ? "Nincs szinonima" : szo.szinonimak}</li> 
-                                <li><span class="fw-bold">Ellentétek:</span><br> ${szo.ellentetek.length == 0 ? "Nincs ellentet" : szo.ellentetek}</li>
-                                <li><span class="fw-bold">Példa:</span><br> ${szo.peldak.length == 0 ? "Nincs példat" : szo.peldak}</li>
+                           <ul><li><span class="fw-bold">Kiejtés:</span><br> ${this.#ejtes.length == 0 ? "Nincs kiejtés" : this.#ejtes}</li>
+                                <li><span class="fw-bold">Szófajok:</span><br> ${this.#szofajok.length == 0 ? "Nincs szófaj" : this.#szofajok}</li>
+                                <li><span class="fw-bold">Szinonima:</span><br> ${this.#szinonimak.length == 0 ? "Nincs szinonima" : this.#szinonimak}</li> 
+                                <li><span class="fw-bold">Ellentétek:</span><br> ${this.#ellentetek.length == 0 ? "Nincs ellentet" : this.#ellentetek}</li>
+                                <li><span class="fw-bold">Példa:</span><br> ${this.#peldak.length == 0 ? "Nincs példat" : this.#peldak}</li>
                             </ul>
                         </div>
                     </div>
                 </div>
                 `
-            }
-        } catch (error) {
-            console.log(error)
-        }
 
     }
-    toString(){
-        return "{"+this.getContainer()+"}";
+    toString() {
+        return "{" + this.getContainer() + "}";
     }
 
 }
