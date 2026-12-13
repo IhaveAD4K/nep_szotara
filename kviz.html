@@ -48,40 +48,12 @@
     <main>
         <section class="container py-4">
             <h1>Kvíz</h1>
-            <p>Húzd a szavakat a megfelelő szófaj mezőbe, majd nyomd meg az ellenőrzés gombot!</p>
+            <p>Válaszd ki, hogy milyen szófajú a szó!</p>
 
-            <div class="szavak zonaTartalom d-flex flex-wrap justify-content-center gap-3 p-3 mb-4" data-szofaj=""></div>
-
-            <div class="row g-3">
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card zona">
-                        <div class="card-header">Főnév</div>
-                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="noun"></div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card zona">
-                        <div class="card-header">Ige</div>
-                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="verb"></div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card zona">
-                        <div class="card-header">Melléknév</div>
-                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="adjective"></div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="card zona">
-                        <div class="card-header">Határozószó</div>
-                        <div class="card-body zonaTartalom d-flex flex-wrap gap-2" data-szofaj="adverb"></div>
-                    </div>
-                </div>
-            </div>
+            <div class="row g-3 kartyak"></div>
 
             <div class="text-center mt-4">
-                <button class="btn btn-primary text-white ellenorzes">Ellenőrzés</button>
-                <button class="btn btn-primary text-white ujJatek ms-2">Új játék</button>
+                <button class="btn btn-primary text-white ujJatek">Új játék</button>
             </div>
         </section>
     </main>
@@ -99,24 +71,8 @@
         </div>
         <p class="text-center"> &copy; Minden jog fenntartva!</p>
     </footer>
-    <div class="modal fade eredmenyModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Eredmény</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="eredmenySzoveg"></p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">ok</button>
-                </div>
-            </div>
-        </div>
-    </div>
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/KvizSzo.js"></script>
     <script src="js/kviz.js"></script>
 </body>
 
