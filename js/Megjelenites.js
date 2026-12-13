@@ -81,6 +81,30 @@ class Megjelenites {
     getContainer() {
         return this.#container;
     }
+    getAngol() {
+       return this.#angolSzo;
+    }
+    getMagyar() {
+       return this.#magyarSzo;
+    }
+    getEjtes() {
+       return  this.#ejtes;
+    }
+    getSzofajok() {
+       return this.#szofajok; 
+    }
+    getSzinonimak() {
+      return this.#szinonimak;
+    }
+    getEllentetek() {
+       return this.#ellentetek; 
+    }
+    getPelda() {
+       return this.#peldak;
+    }
+    getIndex(){
+       return this.#index;
+    }
     mentesKonyvtarba() {
                 this.#container.innerHTML += `
                 <div class="accordion-item ">
@@ -105,8 +129,7 @@ class Megjelenites {
 
     }
     toString() {
-        return "{" + this.getContainer() + "}";
+        return "{" + this.getContainer() +";"+ this.getAngol() +";"+ this.getMagyar() +";"+ this.getEjtes() +";"+ this.getSzofajok() +";"+ this.getSzinonimak() +";"+ this.getEllentetek() +";"+ this.getPelda() +";"+ this.getIndex() +";"+ "}";
     }
 
 }
-

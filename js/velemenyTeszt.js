@@ -8,7 +8,3 @@ velemeny.setSzoveg("Az oldal nem működik");
 console.assert(velemeny.getSzoveg() === "Az oldal nem működik", "Hiba a getSzoveg() metódusban, engedi a nem megfelelő nevet");
 
 
-
-
-
-

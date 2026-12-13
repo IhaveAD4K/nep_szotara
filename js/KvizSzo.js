@@ -1,48 +1,48 @@
-class KvizSzo{
+class KvizSzo {
     #szo;
     #szofajok;
     #valasz;
 
-    constructor(szo, szofajok){
+    constructor(szo, szofajok) {
         this.setSzo(szo);
         this.setSzofajok(szofajok);
         this.setValasz("");
     }
 
-    setSzo(szo){
-        if(szo !=""){
-this.#szo = szo;
+    setSzo(szo) {
+        if (szo != "") {
+            this.#szo = szo;
         }
-        
+
     }
 
-    setSzofajok(szofajok){
-        if(szofajok !=""){
-this.#szofajok = szofajok;
+    setSzofajok(szofajok) {
+        if (szofajok != "") {
+            this.#szofajok = szofajok;
         }
-        
+
     }
 
-    setValasz(valasz){
-        if(valasz !=""){
+    setValasz(valasz) {
+        if (valasz != "") {
             this.#valasz = valasz;
         }
-        
+
     }
 
-    getSzo(){
+    getSzo() {
         return this.#szo;
     }
 
-    getSzofajok(){
+    getSzofajok() {
         return this.#szofajok;
     }
 
-    getValasz(){
+    getValasz() {
         return this.#valasz;
     }
 
-    joE(){
+    joE() {
         for (let i = 0; i < this.#szofajok.length; i++) {
             if (this.#szofajok[i] == this.#valasz) {
                 return true;
