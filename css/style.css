@@ -85,3 +85,7 @@ main{
 .szoKartyak .card{
   width: 30rem;
 }
+.kep{
+  min-width: 100px;
+  min-height: 100px;
+}
