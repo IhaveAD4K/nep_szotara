@@ -53,10 +53,10 @@ main{
 .kartyak .card, .velemenykartya{
   width: 18rem;
 }
-.keresKartya, .szokartya{
+.keresKartya, .szokartya, .accordion-button{
   border: none !important;
-  background-color: #a3aace;
-  color: #fff;
+  background-color: #a3aace !important;
+  color: #fff !important;
 }
 .keresKartya{
     width: 30rem;
@@ -78,8 +78,9 @@ main{
 .zona{
   border: 2px dashed #a3aace;
 }
+
 .zona .card-header{
-  background-color: #a3aace;
+  background-color: #a3aace ;
   color: #fff;
 }
 .szoKartyak .card, .mondatKartyak .card{
