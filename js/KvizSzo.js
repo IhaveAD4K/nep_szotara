@@ -51,5 +51,7 @@ class KvizSzo {
         }
         return false;
     }
-
+    toString(){
+        return "{ "+ this.getSzo() +"; " + this.getSzofajok()+ " ; " + this.getValasz() + "}"
+    }
 }   
