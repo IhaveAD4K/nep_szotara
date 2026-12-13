@@ -71,21 +71,11 @@ function kiir() {
             gombok += `<button type="button" class="btn btn-primary text-white${keret}" onclick="valasz(${i}, '${szofajTipusok[j]}')">${szofajNevek[j]}</button>`;
         }
 
-        var kep = "";
-        if (szavak[i].getValasz() != "") {
-            if (szavak[i].joE()) {
-                kep = `<img src="img/jo.jpg" class="kep mx-auto mb-3" alt="jó válasz">`;
-            } else {
-                kep = `<img src="img/halal2.jpg" class="kep mx-auto mb-3" alt="rossz válasz">`;
-            }
-        }
-
         kartyak.innerHTML += `
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100 text-center">
                     <div class="card-header fs-4">${szavak[i].getSzo()}</div>
                     <div class="card-body d-flex flex-wrap justify-content-center align-content-start gap-2">${gombok}</div>
-                    ${kep}
                 </div>
             </div>`;
     }
